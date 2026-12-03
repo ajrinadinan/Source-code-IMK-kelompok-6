@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SetorRT – Sampah Bernilai Ekonomi di Tingkat RT</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+  :root{
+    --bs-primary:#2f6f5e; --bs-primary-rgb:47,111,94;
+    --bs-link-color:#2f6f5e; --bs-link-hover-color:#1f4d41;
+    --sr-sand:#f6f1e7; --sr-ink:#1d2b27; --sr-amber:#e0a02f;
+  }
+  body{background:#fffdf9;color:var(--sr-ink);}
+  .btn-primary{--bs-btn-bg:#2f6f5e;--bs-btn-border-color:#2f6f5e;--bs-btn-hover-bg:#1f4d41;--bs-btn-hover-border-color:#1f4d41;--bs-btn-active-bg:#1f4d41;}
+  .btn-outline-primary{--bs-btn-color:#2f6f5e;--bs-btn-border-color:#2f6f5e;--bs-btn-hover-bg:#2f6f5e;--bs-btn-hover-border-color:#2f6f5e;}
+  .hero{background:var(--sr-sand);}
+  .hero h1{font-weight:800;letter-spacing:-.02em;}
+  .section-title{font-weight:700;}
+  .progress{height:1.1rem;}
+  .progress-bar{background:#2f6f5e;}
+  .bg-sand{background:var(--sr-sand);}
+  .nav-pills .nav-link.active{background:#2f6f5e;}
+  .icon-box{width:3rem;height:3rem;border-radius:.75rem;background:#e3efe9;color:#2f6f5e;display:inline-flex;align-items:center;justify-content:center;font-size:1.4rem;}
+  @media (max-width:991.98px){ body{padding-bottom:4.5rem;} }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR (Bootstrap: navbar + collapse + offcanvas-ready) -->
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary" href="#beranda"><i class="bi bi-recycle me-1"></i>SetorRT</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Buka menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="#informasi">Informasi Sampah</a></li>
+        <li class="nav-item"><a class="nav-link" href="#setor">Setor Sampah</a></li>
+        <li class="nav-item"><a class="nav-link" href="#riwayat">Riwayat</a></li>
+        <li class="nav-item"><a class="nav-link" href="#koordinator">Panel Koordinator</a></li>
+      </ul>
+      <button class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-person me-1"></i>Masuk / Daftar</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO / BERANDA -->
+<header id="beranda" class="hero py-5">
+  <div class="container py-lg-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <h1 class="display-5">Sampah kecil dari satu rumah, jadi besar kalau dikumpulkan bersama.</h1>
+        <p class="lead mt-3">Ajukan penyerahan botol plastik, kardus, kertas, dan kaleng dari rumah. Tidak perlu menunggu banyak, tidak perlu antar sendiri.</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="#setor" class="btn btn-primary btn-lg">Setor sampah</a>
+          <a href="#informasi" class="btn btn-outline-primary btn-lg">Lihat jadwal</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <!-- Bootstrap: card + progress -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h2 class="h6 text-muted mb-1">Kontribusi RT bulan ini</h2>
+            <p class="display-6 fw-bold mb-2">42 <span class="fs-5 fw-normal">kg</span></p>
+            <div class="progress" role="progressbar" aria-label="Target RT" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" style="width:70%">70%</div>
+            </div>
+            <p class="small text-muted mt-2 mb-0">Target 60 kg sebelum pengepul dipanggil. Contoh data.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- INFORMASI SAMPAH (Task 1) -->
+<section id="informasi" class="py-5">
+  <div class="container">
+    <h2 class="section-title mb-4">Informasi sampah</h2>
+    <ul class="nav nav-pills mb-4" id="infoTab" role="tablist">
+      <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tabJenis" type="button" role="tab">Jenis sampah</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabJadwal" type="button" role="tab">Jadwal</button></li>
+      <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabKontribusi" type="button" role="tab">Kontribusi RT</button></li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="tabJenis" role="tabpanel">
+        <!-- Bootstrap: grid + card -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+          <div class="col"><div class="card h-100"><div class="card-body"><span class="icon-box mb-3"><i class="bi bi-cup-straw"></i></span><h3 class="h5">Botol plastik</h3><p class="mb-0 text-muted">Kosongkan dan bilas sebelum disetor.</p></div></div></div>
+          <div class="col"><div class="card h-100"><div class="card-body"><span class="icon-box mb-3"><i class="bi bi-box-seam"></i></span><h3 class="h5">Kardus</h3><p class="mb-0 text-muted">Lipat agar hemat tempat.</p></div></div></div>
+          <div class="col"><div class="card h-100"><div class="card-body"><span class="icon-box mb-3"><i class="bi bi-file-earmark-text"></i></span><h3 class="h5">Kertas</h3><p class="mb-0 text-muted">Jaga tetap kering.</p></div></div></div>
+          <div class="col"><div class="card h-100"><div class="card-body"><span class="icon-box mb-3"><i class="bi bi-cup-hot"></i></span><h3 class="h5">Kaleng</h3><p class="mb-0 text-muted">Bersihkan sisa isi.</p></div></div></div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="tabJadwal" role="tabpanel">
+        <!-- Bootstrap: list group -->
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between align-items-center">Pengumpulan di tempat koordinator<span class="badge text-bg-secondary">Minggu, 08.00–10.00</span></li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">Penjemputan ke rumah<span class="badge text-bg-secondary">Sabtu sore</span></li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">Pengepul mengambil sampah<span class="badge text-bg-secondary">Saat target tercapai</span></li>
+        </ul>
+        <p class="small text-muted mt-2">Contoh jadwal, sesuaikan dengan hasil wawancara.</p>
+      </div>
+      <div class="tab-pane fade" id="tabKontribusi" role="tabpanel">
+        <div class="card"><div class="card-body">
+          <p class="mb-1">Botol plastik</p><div class="progress mb-3"><div class="progress-bar" style="width:55%"></div></div>
+          <p class="mb-1">Kardus</p><div class="progress mb-3"><div class="progress-bar" style="width:80%"></div></div>
+          <p class="mb-1">Kertas</p><div class="progress mb-3"><div class="progress-bar" style="width:35%"></div></div>
+          <p class="mb-1">Kaleng</p><div class="progress"><div class="progress-bar" style="width:20%"></div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SETOR SAMPAH (Task 2) -->
+<section id="setor" class="py-5 bg-sand">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <h2 class="section-title">Setor sampah</h2>
+        <p>Isi jenis dan perkiraan jumlah. Pilih antar sendiri atau minta dijemput, lalu kirim ke koordinator RT.</p>
+        <!-- Bootstrap: accordion -->
+        <div class="accordion" id="faq">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1">Jumlah saya sedikit, apakah tetap boleh?</button></h3>
+            <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body">Boleh. Setoran kecil digabung dengan warga lain sampai jumlahnya cukup dijual.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">Bagaimana kalau malas mengantar?</button></h3>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Pilih “Minta dijemput”. Koordinator akan mengatur jadwal penjemputan.</div></div></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <!-- Bootstrap: form controls + validation -->
+        <form id="formSetor" class="card border-0 shadow-sm needs-validation" novalidate>
+          <div class="card-body p-4">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="jenis" class="form-label">Jenis sampah</label>
+                <select id="jenis" class="form-select" required>
+                  <option value="" selected disabled>Pilih jenis</option>
+                  <option>Botol plastik</option><option>Kardus</option><option>Kertas</option><option>Kaleng</option>
+                </select>
+                <div class="invalid-feedback">Pilih jenis sampah.</div>
+              </div>
+              <div class="col-sm-6">
+                <label for="jumlah" class="form-label">Perkiraan jumlah</label>
+                <div class="input-group">
+                  <input id="jumlah" type="number" min="1" class="form-control" placeholder="Contoh: 5" required>
+                  <span class="input-group-text">buah / kg</span>
+                  <div class="invalid-feedback">Isi perkiraan jumlah.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <span class="form-label d-block">Cara penyerahan</span>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="metode" id="m1" value="Antar sendiri" checked><label class="form-check-label" for="m1">Antar sendiri</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="metode" id="m2" value="Dijemput"><label class="form-check-label" for="m2">Minta dijemput</label></div>
+              </div>
+              <div class="col-12">
+                <label for="catatan" class="form-label">Catatan untuk koordinator <span class="text-muted">(opsional)</span></label>
+                <textarea id="catatan" class="form-control" rows="2" placeholder="Contoh: taruh di depan pagar"></textarea>
+              </div>
+              <div class="col-12"><button class="btn btn-primary" type="submit">Kirim permintaan</button></div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RIWAYAT (Task 2 status) -->
+<section id="riwayat" class="py-5">
+  <div class="container">
+    <h2 class="section-title mb-4">Riwayat setoran</h2>
+    <!-- Bootstrap: responsive table + badges -->
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Tanggal</th><th>Jenis</th><th>Jumlah</th><th>Cara</th><th>Status</th></tr></thead>
+        <tbody id="riwayatBody">
+          <tr><td>8 Nov</td><td>Kardus</td><td>3 kg</td><td>Dijemput</td><td><span class="badge text-bg-success">Selesai</span></td></tr>
+          <tr><td>15 Nov</td><td>Botol plastik</td><td>12 buah</td><td>Antar sendiri</td><td><span class="badge text-bg-info">Jemput dijadwalkan</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PANEL KOORDINATOR (Task 3) -->
+<section id="koordinator" class="py-5 bg-sand">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+      <h2 class="section-title mb-0">Panel koordinator RT</h2>
+      <span class="badge text-bg-dark">Khusus koordinator</span>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="h3 mb-0">7</div><div class="small text-muted">Permintaan baru</div></div></div></div>
+      <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="h3 mb-0">3</div><div class="small text-muted">Perlu dijemput</div></div></div></div>
+      <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="h3 mb-0">42 kg</div><div class="small text-muted">Terkumpul</div></div></div></div>
+      <div class="col-6 col-md-3"><div class="card text-center"><div class="card-body"><div class="h3 mb-0">60 kg</div><div class="small text-muted">Target panggil pengepul</div></div></div></div>
+    </div>
+    <div class="card">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead><tr><th>Warga</th><th>Sampah</th><th>Cara</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Andi (Blok C)</td><td>Botol plastik, kardus</td><td>Dijemput</td><td><span class="badge text-bg-warning">Menunggu</span></td><td><button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#jadwalModal">Atur jadwal</button></td></tr>
+            <tr><td>Rina (Blok A)</td><td>Kardus</td><td>Antar sendiri</td><td><span class="badge text-bg-success">Diterima</span></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="py-4 border-top text-center text-muted small">
+  Tugas IMK – Kelompok 6 · Optimalisasi Partisipasi Warga dalam Pengumpulan Sampah Bernilai Ekonomi di Tingkat RT
+</footer>
+
+<!-- BOTTOM NAV untuk mobile (sesuai rancangan navigasi) -->
+<nav class="navbar fixed-bottom bg-white border-top d-lg-none p-0">
+  <div class="container-fluid d-flex justify-content-around text-center">
+    <a class="nav-link py-2 small" href="#beranda"><i class="bi bi-house d-block fs-5"></i>Beranda</a>
+    <a class="nav-link py-2 small" href="#setor"><i class="bi bi-plus-circle d-block fs-5"></i>Setor</a>
+    <a class="nav-link py-2 small" href="#riwayat"><i class="bi bi-clock-history d-block fs-5"></i>Riwayat</a>
+    <a class="nav-link py-2 small" href="#" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="bi bi-person d-block fs-5"></i>Profil</a>
+  </div>
+</nav>
+
+<!-- MODAL: Login / Register (Task 4) -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="loginTitle">Masuk atau daftar</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+      <div class="modal-body">
+        <div class="mb-3"><label class="form-label" for="email">Email</label><input id="email" type="email" class="form-control"></div>
+        <div class="mb-3"><label class="form-label" for="pw">Kata sandi</label><input id="pw" type="password" class="form-control"></div>
+        <div class="mb-3"><label class="form-label" for="peran">Masuk sebagai</label><select id="peran" class="form-select"><option>Warga</option><option>Koordinator RT</option></select></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-primary" data-bs-dismiss="modal">Masuk</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Atur jadwal -->
+<div class="modal fade" id="jadwalModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h2 class="modal-title h5">Atur jadwal penjemputan</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button></div>
+    <div class="modal-body"><label class="form-label" for="tgl">Tanggal penjemputan</label><input id="tgl" type="date" class="form-control"></div>
+    <div class="modal-footer"><button class="btn btn-primary" data-bs-dismiss="modal">Simpan jadwal</button></div>
+  </div></div>
+</div>
+
+<!-- TOAST: konfirmasi kirim -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <div id="toastOk" class="toast text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+    <div class="d-flex"><div class="toast-body">Permintaan terkirim ke koordinator RT.</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const form = document.getElementById('formSetor');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    form.classList.add('was-validated');
+    if (!form.checkValidity()) return;
+    const tgl = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'short'});
+    const metode = form.querySelector('input[name=metode]:checked').value;
+    const row = `<tr><td>${tgl}</td><td>${jenis.value}</td><td>${jumlah.value}</td><td>${metode}</td><td><span class="badge text-bg-warning">Menunggu konfirmasi</span></td></tr>`;
+    document.getElementById('riwayatBody').insertAdjacentHTML('afterbegin', row);
+    new bootstrap.Toast(document.getElementById('toastOk')).show();
+    form.reset(); form.classList.remove('was-validated');
+  });
+</script>
+</body>
+</html>
